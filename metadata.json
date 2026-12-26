@@ -1,0 +1,6 @@
+{
+  "name": "Alarm Baterai",
+  "description": "Aplikasi alarm baterai penuh dan peringatan suhu super ringan berbasis Kotlin dan XML Material 3.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

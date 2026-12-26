@@ -1,0 +1,68 @@
+name: Build APK Alarm Baterai
+
+on:
+  push:
+    branches: [ "main", "master" ]
+  pull_request:
+    branches: [ "main", "master" ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    name: Kompilasi APK Android Ringan
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Ambil Kode Sumber
+        uses: actions/checkout@v4
+
+      - name: Siapkan JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+          cache: gradle
+
+      - name: Beri Izin Eksekusi Gradle Wrapper
+        run: chmod +x ./gradlew
+
+      - name: Buat Keystore Debug Sementara (Jika Belum Ada)
+        run: |
+          if [ ! -f "debug.keystore" ]; then
+            keytool -genkeypair -v \
+              -keystore debug.keystore \
+              -storepass android \
+              -alias androiddebugkey \
+              -keypass android \
+              -keyalg RSA \
+              -keysize 2048 \
+              -validity 10000 \
+              -dname "CN=Android Debug,O=Android,C=US"
+          fi
+
+      - name: Build APK Debug
+        run: ./gradlew :app:assembleDebug --no-daemon
+
+      - name: Build APK Release Unsigned/R8 Shrink
+        env:
+          KEYSTORE_PATH: ${{ github.workspace }}/debug.keystore
+          STORE_PASSWORD: android
+          KEY_PASSWORD: android
+        run: ./gradlew :app:assembleRelease --no-daemon
+
+      - name: Tampilkan Ukuran APK
+        run: |
+          ls -lh app/build/outputs/apk/debug/*.apk || true
+          ls -lh app/build/outputs/apk/release/*.apk || true
+
+      - name: Unggah Artefak APK Debug
+        uses: actions/upload-artifact@v4
+        with:
+          name: alarm-baterai-debug-apk
+          path: app/build/outputs/apk/debug/*.apk
+
+      - name: Unggah Artefak APK Release
+        uses: actions/upload-artifact@v4
+        with:
+          name: alarm-baterai-release-apk
+          path: app/build/outputs/apk/release/*.apk

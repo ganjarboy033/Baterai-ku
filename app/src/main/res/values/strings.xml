@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Alarm Baterai</string>
+    <string name="subjudul_beranda">Pemantau daya ringan &amp; akurat</string>
+
+    <!-- Status Layanan -->
+    <string name="badge_layanan_aktif">Aktif</string>
+    <string name="badge_layanan_siaga">Siaga</string>
+    <string name="judul_sakelar_utama">Layanan Latar Belakang</string>
+    <string name="desc_sakelar_utama">Menjaga pemantauan aktif saat layar mati (target %1$d%%)</string>
+    <string name="desc_sakelar_nonaktif">Layanan pemantauan sedang dijeda</string>
+    <string name="label_auto_aktif_cas">Auto-Aktif Saat Dicas</string>
+    <string name="desc_auto_aktif_cas">Otomatis memantau begitu kabel charger dicolok</string>
+    <string name="label_alarm_suara">Alarm Suara / Nada Dering</string>
+    <string name="desc_alarm_suara">Putar nada dering pilihan secara berulang</string>
+    <string name="label_auto_henti_cabut">Auto-Henti Saat Cas Dicabut</string>
+    <string name="desc_auto_henti_cabut">Matikan alarm dan layanan saat charger dilepas</string>
+    <string name="label_mode_ringan">Mode Ringan / Hemat RAM</string>
+    <string name="desc_mode_ringan">Optimasi Android Go: matikan animasi antarmuka berlebih</string>
+
+    <!-- Status Baterai -->
+    <string name="status_mengisi">Mengisi Daya</string>
+    <string name="status_tidak_mengisi">Tidak Mengisi</string>
+    <string name="status_penuh">Baterai Penuh</string>
+    <string name="status_tidak_diketahui">Memeriksa…</string>
+    <string name="sumber_ac">Charger AC</string>
+    <string name="sumber_usb">Kabel USB</string>
+    <string name="sumber_nirkabel">Nirkabel</string>
+    <string name="sumber_baterai">Daya Baterai</string>
+
+    <!-- Metrik -->
+    <string name="label_suhu">Suhu</string>
+    <string name="label_voltase">Voltase</string>
+    <string name="label_kesehatan">Kesehatan</string>
+    <string name="kesehatan_baik">Baik</string>
+    <string name="kesehatan_panas">Terlalu Panas</string>
+    <string name="kesehatan_rusak">Perlu Cek</string>
+    <string name="kesehatan_voltase_tinggi">Volt Tinggi</string>
+    <string name="kesehatan_dingin">Dingin</string>
+    <string name="kesehatan_tidak_diketahui">Normal</string>
+
+    <!-- Banner Alarm Aktif -->
+    <string name="judul_alarm_penuh">Baterai Mencapai Target!</string>
+    <string name="pesan_alarm_penuh">Segera cabut charger untuk menjaga kesehatan baterai.</string>
+    <string name="judul_alarm_panas">Peringatan Suhu Tinggi!</string>
+    <string name="pesan_alarm_panas">Suhu baterai melewati %1$d°C. Sebaiknya dinginkan perangkat.</string>
+    <string name="judul_alarm_tes">Uji Coba Alarm Aktif</string>
+    <string name="pesan_alarm_tes">Periksa volume dering, getaran, dan kedipan senter.</string>
+    <string name="judul_alarm_tunda">Alarm Ditunda</string>
+    <string name="pesan_alarm_tunda">Akan berdering ulang dalam %1$d menit</string>
+    <string name="tombol_stop">Stop Alarm</string>
+    <string name="tombol_snooze">Tunda</string>
+
+    <!-- Banner Izin Notifikasi -->
+    <string name="judul_izin_notifikasi">Izin Notifikasi Diperlukan</string>
+    <string name="desc_izin_notifikasi">Agar status baterai dan tombol Stop tampil di layar kunci.</string>
+    <string name="tombol_izinkan">Izinkan</string>
+
+    <!-- Pengaturan -->
+    <string name="judul_kustomisasi">Pengaturan Alarm &amp; Hemat Daya</string>
+    <string name="label_batas_persen">Batas Persentase Alarm</string>
+    <string name="desc_batas_persen">Alarm berbunyi terus hingga dicabut atau dihentikan</string>
+    <string name="label_volume_alarm">Volume Alarm</string>
+    <string name="label_bypass_senyap">Override Volume (Bypass Senyap)</string>
+    <string name="desc_bypass_senyap">Gunakan saluran alarm agar tetap terdengar saat senyap</string>
+    <string name="label_snooze">Interval Pengulangan / Snooze</string>
+    <string name="label_getar">Getaran (Vibration)</string>
+    <string name="desc_getar">Bergetar berpola selama alarm aktif</string>
+    <string name="label_senter">Kedip Senter (Flashlight Alert)</string>
+    <string name="desc_senter">Lampu flash kamera berkedip saat alarm aktif</string>
+    <string name="label_peringatan_suhu">Peringatan Suhu Panas (Overheat)</string>
+    <string name="desc_peringatan_suhu">Bunyikan alarm jika suhu melampaui batas aman</string>
+    <string name="label_batas_suhu">Batas Suhu Panas</string>
+
+    <!-- Nada Dering -->
+    <string name="judul_nada_dering">Nada Dering Alarm</string>
+    <string name="nada_bawaan_sistem">Nada Alarm Bawaan</string>
+    <string name="tombol_pilih_nada">Pilih Nada</string>
+    <string name="opsi_nada_sistem">Nada Bawaan Sistem</string>
+    <string name="opsi_nada_lokal">File Audio Lokal (MP3 / OGG)</string>
+    <string name="pesan_audio_tersimpan">Nada dering diperbarui: %1$s</string>
+    <string name="pesan_audio_gagal">Gagal membuka file audio yang dipilih</string>
+
+    <!-- Optimasi & Tes -->
+    <string name="judul_optimasi">Optimasi &amp; Uji Coba</string>
+    <string name="label_optimasi_baterai">Kecualikan Optimasi Baterai</string>
+    <string name="desc_optimasi_sudah">Aplikasi diizinkan berjalan stabil saat layar mati</string>
+    <string name="desc_optimasi_belum">Cegah sistem mematikan layanan di mode Doze</string>
+    <string name="status_optimasi_ok">Diizinkan</string>
+    <string name="tombol_atur_optimasi">Atur</string>
+    <string name="tombol_tes_alarm">Tes Alarm</string>
+    <string name="tombol_hentikan_tes">Hentikan Tes</string>
+
+    <!-- Notifikasi Foreground -->
+    <string name="notif_channel_monitor">Pemantau Baterai</string>
+    <string name="notif_channel_alarm">Alarm Baterai Penuh</string>
+    <string name="notif_judul_monitor">Baterai %1$d%% • %2$s</string>
+    <string name="notif_isi_monitor">Target %1$d%% • Suhu %2$.1f°C • %3$s</string>
+    <string name="aksi_notif_stop">Stop</string>
+    <string name="aksi_notif_snooze">Tunda %1$dm</string>
+
+    <!-- Deskripsi Aksesibilitas -->
+    <string name="cd_indikator_baterai">Indikator persentase baterai saat ini</string>
+    <string name="cd_ikon_suhu">Ikon suhu baterai</string>
+    <string name="cd_ikon_voltase">Ikon voltase baterai</string>
+    <string name="cd_ikon_kesehatan">Ikon kesehatan baterai</string>
+    <string name="cd_ikon_nada">Ikon nada dering</string>
+    <string name="cd_ikon_optimasi">Ikon optimasi baterai</string>
+    <string name="cd_ikon_alarm">Ikon alarm aktif</string>
+
+    <!-- Format Nilai -->
+    <string name="format_persen">%1$d%%</string>
+    <string name="format_suhu_c">%1$.1f°C</string>
+    <string name="format_suhu_batas">%1$d°C</string>
+    <string name="format_voltase">%1$.2f V</string>
+    <string name="format_menit">%1$d menit</string>
+    <string name="format_target_ringkas">Target %1$d%%</string>
+</resources>
