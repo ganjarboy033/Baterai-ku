@@ -1,0 +1,230 @@
+=== ALISAGIT BUILD LOG EXPORT (ERROR SAJA) ===
+Repositori : ganjarboy033/Baterai-ku
+Build      : Build APK Alarm Baterai
+Run ID     : #51904446464
+Total Baris: 1164 | Error Terdeteksi: 50 | Warning: 0
+Diekspor   : 2026-12-26 12:46:50
+========================================================================
+
+L    4       2026-12-26T05:42:27.1164632Z Hosted Compute Agent
+L    5       2026-12-26T05:42:27.1165046Z Version: 20261207.648
+L    6       2026-12-26T05:42:27.1165522Z Commit: 28fb6ac5947595b6550f32bd231881ac121b6eb5
+L    7 [ERR] 2026-12-26T05:42:27.1166039Z Build Date: 2026-12-07T12:11:09Z
+L    8       2026-12-26T05:42:27.1166505Z Worker ID: {2d11f8a9-086e-4449-9ef3-2fd80a605d01}
+L    9       2026-12-26T05:42:27.1167034Z Region: us-west-2
+L   10       2026-12-26T05:42:27.1167426Z Cloud: AWS
+L   15       2026-12-26T05:42:27.1170531Z LTS
+L   16       2026-12-26T05:42:27.1171090Z ##[endgroup]
+L   17       2026-12-26T05:42:27.1171500Z ##[group]Runner Image
+L   18 [ERR] 2026-12-26T05:42:27.1171925Z Image: ubuntu-26.04
+L   19       2026-12-26T05:42:27.1172348Z Version: 20261214.36.1
+L   20 [ERR] 2026-12-26T05:42:27.1173309Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261214.36/images/ubuntu/Ubuntu2604-Readme.md
+L   21 [ERR] 2026-12-26T05:42:27.1174461Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261214.36
+L   22       2026-12-26T05:42:27.1175152Z ##[endgroup]
+L   23       2026-12-26T05:42:27.1176035Z ##[group]GITHUB_TOKEN Permissions
+L   24       2026-12-26T05:42:27.1177966Z Contents: read
+L   25       2026-12-26T05:42:27.1178446Z Metadata: read
+L   26       2026-12-26T05:42:27.1178844Z Packages: read
+L   27       2026-12-26T05:42:27.1179269Z ##[endgroup]
+L   28 [ERR] 2026-12-26T05:42:27.1180914Z Secret source: Actions
+L   29 [ERR] 2026-12-26T05:42:27.1181553Z Cache mode: write
+L   30       2026-12-26T05:42:27.1182074Z Prepare workflow directory
+L   31       2026-12-26T05:42:27.1415067Z Prepare all required actions
+L   32       2026-12-26T05:42:27.1452691Z Getting action download info
+L   33       2026-12-26T05:42:27.5913151Z Download action repository 'actions/checkout@v5' (SHA:fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09)
+L   34       2026-12-26T05:42:28.0958802Z Download action repository 'actions/setup-java@v5' (SHA:b6effb05e454b25005698d916606bdc6ffcbf961)
+L   35       2026-12-26T05:42:28.5864463Z Download action repository 'actions/upload-artifact@v4' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+L   36 [ERR] 2026-12-26T05:42:28.8473770Z Complete job name: Kompilasi APK Android Ringan
+L   37       2026-12-26T05:42:28.9068358Z ##[group]Run actions/checkout@v5
+L   38       2026-12-26T05:42:28.9068921Z with:
+L   39       2026-12-26T05:42:28.9069196Z   repository: ganjarboy033/Baterai-ku
+L   42       2026-12-26T05:42:28.9072003Z   ssh-user: git
+L   43       2026-12-26T05:42:28.9072273Z   persist-credentials: true
+L   44       2026-12-26T05:42:28.9072543Z   clean: true
+L   45 [ERR] 2026-12-26T05:42:28.9072836Z   sparse-checkout-cone-mode: true
+L   46       2026-12-26T05:42:28.9073143Z   fetch-depth: 1
+L   47       2026-12-26T05:42:28.9073404Z   fetch-tags: false
+L   48       2026-12-26T05:42:28.9073673Z   show-progress: true
+L  111       2026-12-26T05:42:29.6573654Z with:
+L  112       2026-12-26T05:42:29.6573915Z   distribution: temurin
+L  113       2026-12-26T05:42:29.6574195Z   java-version: 21
+L  114 [ERR] 2026-12-26T05:42:29.6574594Z   cache: gradle
+L  115 [ERR] 2026-12-26T05:42:29.6574884Z   java-package: jdk
+L  116       2026-12-26T05:42:29.6575150Z   check-latest: false
+L  117       2026-12-26T05:42:29.6575399Z   set-default: true
+L  118 [ERR] 2026-12-26T05:42:29.6575716Z   verify-signature: false
+L  119       2026-12-26T05:42:29.6575990Z   server-id: github
+L  120 [ERR] 2026-12-26T05:42:29.6576301Z   server-username: GITHUB_ACTOR
+L  121       2026-12-26T05:42:29.6576595Z   server-password: GITHUB_TOKEN
+L  122       2026-12-26T05:42:29.6576868Z   overwrite-settings: true
+L  123       2026-12-26T05:42:29.6577164Z   job-status: success
+L  307       2026-12-26T05:45:00.7658961Z > Task :app:lintVitalRelease
+L  308       2026-12-26T05:45:00.8658570Z 
+L  309       2026-12-26T05:45:00.8659155Z > Task :app:packageRelease FAILED
+L  310 [ERR] 2026-12-26T05:45:00.8659905Z FAILURE: Build failed with an exception.
+L  311       2026-12-26T05:45:00.8688446Z 
+L  312 [ERR] 2026-12-26T05:45:00.8718539Z * What went wrong:
+L  313 [ERR] 2026-12-26T05:45:00.8748629Z Execution failed for task ':app:packageRelease'.
+L  314       2026-12-26T05:45:00.8749614Z > A failure occurred while executing com.android.build.gradle.tasks.PackageAndroidArtifact$IncrementalSplitterRunnable
+L  315 [ERR] 2026-12-26T05:45:00.8779264Z    > com.android.ide.common.signing.KeytoolException: Failed to read key upload from store "/home/runner/work/Baterai-ku/Baterai-ku/debug.keystore": No key with alias 'upload' found in keystore /home/runner/work/Baterai-ku/Baterai-ku/debug.keystore
+L  316       2026-12-26T05:45:00.8808311Z 45 actionable tasks: 37 executed, 8 from cache
+L  317       2026-12-26T05:45:00.8828934Z 
+L  318       2026-12-26T05:45:00.8838330Z * Try:
+L  320       2026-12-26T05:45:00.8868527Z > Run with --scan to get full insights from a Build Scan (powered by Develocity).
+L  321       2026-12-26T05:45:00.8898480Z > Get more help at https://help.gradle.org.
+L  322       2026-12-26T05:45:00.8898885Z 
+L  323 [ERR] 2026-12-26T05:45:00.8958535Z * Exception is:
+L  324 [ERR] 2026-12-26T05:45:00.8959322Z org.gradle.api.tasks.TaskExecutionException: Execution failed for task ':app:packageRelease'.
+L  325       2026-12-26T05:45:00.8960421Z 	at org.gradle.api.internal.tasks.execution.ExecuteActionsTaskExecuter.lambda$executeIfValid$1(ExecuteActionsTaskExecuter.java:135)
+L  326       2026-12-26T05:45:00.8961346Z 	at org.gradle.internal.Try$Failure.ifSuccessfulOrElse(Try.java:288)
+L  327       2026-12-26T05:45:00.8962272Z 	at org.gradle.api.internal.tasks.execution.ExecuteActionsTaskExecuter.executeIfValid(ExecuteActionsTaskExecuter.java:133)
+L  331       2026-12-26T05:45:00.8989102Z 	at org.gradle.api.internal.tasks.execution.ResolveTaskExecutionModeExecuter.execute(ResolveTaskExecutionModeExecuter.java:51)
+L  332       2026-12-26T05:45:00.9023424Z 	at org.gradle.api.internal.tasks.execution.SkipTaskWithNoActionsExecuter.execute(SkipTaskWithNoActionsExecuter.java:57)
+L  333       2026-12-26T05:45:00.9024642Z 	at org.gradle.api.internal.tasks.execution.SkipOnlyIfTaskExecuter.execute(SkipOnlyIfTaskExecuter.java:74)
+L  334 [ERR] 2026-12-26T05:45:00.9068690Z 	at org.gradle.api.internal.tasks.execution.CatchExceptionTaskExecuter.execute(CatchExceptionTaskExecuter.java:36)
+L  335       2026-12-26T05:45:00.9073576Z 	at org.gradle.api.internal.tasks.execution.EventFiringTaskExecuter$1.executeTask(EventFiringTaskExecuter.java:77)
+L  336       2026-12-26T05:45:00.9075213Z 	at org.gradle.api.internal.tasks.execution.EventFiringTaskExecuter$1.call(EventFiringTaskExecuter.java:55)
+L  337       2026-12-26T05:45:00.9076260Z 	at org.gradle.api.internal.tasks.execution.EventFiringTaskExecuter$1.call(EventFiringTaskExecuter.java:52)
+L  386       2026-12-26T05:45:00.9144028Z 	at org.gradle.composite.internal.DefaultBuildController$BuildOpRunnable.run(DefaultBuildController.java:198)
+L  387       2026-12-26T05:45:00.9145049Z 	at org.gradle.internal.concurrent.ExecutorPolicy$CatchAndRecordFailures.onExecute(ExecutorPolicy.java:64)
+L  388       2026-12-26T05:45:00.9146020Z 	at org.gradle.internal.concurrent.AbstractManagedExecutor$1.run(AbstractManagedExecutor.java:47)
+L  389 [ERR] 2026-12-26T05:45:00.9147347Z Caused by: org.gradle.workers.internal.DefaultWorkerExecutor$WorkExecutionException: A failure occurred while executing com.android.build.gradle.tasks.PackageAndroidArtifact$IncrementalSplitterRunnable
+L  390       2026-12-26T05:45:00.9149053Z 	at org.gradle.workers.internal.DefaultWorkerExecutor$WorkItemExecution.waitForCompletion(DefaultWorkerExecutor.java:289)
+L  391       2026-12-26T05:45:00.9152671Z 	at org.gradle.internal.work.DefaultAsyncWorkTracker.lambda$waitForItemsAndGatherFailures$2(DefaultAsyncWorkTracker.java:130)
+L  392       2026-12-26T05:45:00.9153469Z 	at org.gradle.internal.Factories$1.create(Factories.java:30)
+L  494       2026-12-26T05:45:00.9268508Z 	at org.gradle.internal.execution.impl.DefaultExecutionEngine$1.execute(DefaultExecutionEngine.java:68)
+L  495       2026-12-26T05:45:00.9269598Z 	at org.gradle.api.internal.tasks.execution.ExecuteActionsTaskExecuter.executeIfValid(ExecuteActionsTaskExecuter.java:132)
+L  496       2026-12-26T05:45:00.9270371Z 	... 61 more
+L  497 [ERR] 2026-12-26T05:45:00.9271622Z Caused by: java.lang.RuntimeException: com.android.ide.common.signing.KeytoolException: Failed to read key upload from store "/home/runner/work/Baterai-ku/Baterai-ku/debug.keystore": No key with alias 'upload' found in keystore /home/runner/work/Baterai-ku/Baterai-ku/debug.keystore
+L  498       2026-12-26T05:45:00.9273414Z 	at com.android.build.gradle.internal.packaging.IncrementalPackagerBuilder.withSigning(IncrementalPackagerBuilder.java:232)
+L  499       2026-12-26T05:45:00.9274533Z 	at com.android.build.gradle.tasks.PackageAndroidArtifact$Companion.doTask(PackageAndroidArtifact.kt:935)
+L  500       2026-12-26T05:45:00.9275511Z 	at com.android.build.gradle.tasks.PackageAndroidArtifact$Companion.access$doTask(PackageAndroidArtifact.kt:765)
+L  531       2026-12-26T05:45:00.9308573Z 	at org.gradle.internal.work.DefaultConditionalExecutionQueue$ExecutionRunner.runBatch(DefaultConditionalExecutionQueue.java:164)
+L  532       2026-12-26T05:45:00.9309760Z 	at org.gradle.internal.work.DefaultConditionalExecutionQueue$ExecutionRunner.run(DefaultConditionalExecutionQueue.java:133)
+L  533       2026-12-26T05:45:00.9310519Z 	... 2 more
+L  534 [ERR] 2026-12-26T05:45:00.9311615Z Caused by: com.android.ide.common.signing.KeytoolException: Failed to read key upload from store "/home/runner/work/Baterai-ku/Baterai-ku/debug.keystore": No key with alias 'upload' found in keystore /home/runner/work/Baterai-ku/Baterai-ku/debug.keystore
+L  535       2026-12-26T05:45:00.9312953Z 	at com.android.ide.common.signing.KeystoreHelper.getCertificateInfo(KeystoreHelper.java:254)
+L  536       2026-12-26T05:45:00.9313968Z 	at com.android.build.gradle.internal.packaging.IncrementalPackagerBuilder.withSigning(IncrementalPackagerBuilder.java:172)
+L  537       2026-12-26T05:45:00.9314747Z 	... 36 more
+L  538 [ERR] 2026-12-26T05:45:00.9315512Z Caused by: com.android.ide.common.signing.KeytoolException: No key with alias 'upload' found in keystore /home/runner/work/Baterai-ku/Baterai-ku/debug.keystore
+L  539       2026-12-26T05:45:00.9316592Z 	at com.android.ide.common.signing.KeystoreHelper.getCertificateInfo(KeystoreHelper.java:241)
+L  540       2026-12-26T05:45:00.9317228Z 	... 37 more
+L  541       2026-12-26T05:45:00.9317445Z 
+L  542       2026-12-26T05:45:00.9317526Z 
+L  543 [ERR] 2026-12-26T05:45:00.9317883Z BUILD FAILED in 56s
+L  544       2026-12-26T05:45:00.9671213Z Configuration cache entry stored.
+L  545 [ERR] 2026-12-26T05:45:01.1527543Z ##[error]Process completed with exit code 1.
+L  546       2026-12-26T05:45:01.1639834Z Post job cleanup.
+L  547       2026-12-26T05:45:01.2708746Z Post job cleanup.
+L  548       2026-12-26T05:45:01.3413688Z [command]/usr/bin/git version
+L  577       2026-12-26T05:42:27.1164629Z Hosted Compute Agent
+L  578       2026-12-26T05:42:27.1165044Z Version: 20261207.648
+L  579       2026-12-26T05:42:27.1165519Z Commit: 28fb6ac5947595b6550f32bd231881ac121b6eb5
+L  580 [ERR] 2026-12-26T05:42:27.1166037Z Build Date: 2026-12-07T12:11:09Z
+L  581       2026-12-26T05:42:27.1166503Z Worker ID: {2d11f8a9-086e-4449-9ef3-2fd80a605d01}
+L  582       2026-12-26T05:42:27.1167032Z Region: us-west-2
+L  583       2026-12-26T05:42:27.1167424Z Cloud: AWS
+L  588       2026-12-26T05:42:27.1170528Z LTS
+L  589       2026-12-26T05:42:27.1171088Z ##[endgroup]
+L  590       2026-12-26T05:42:27.1171497Z ##[group]Runner Image
+L  591 [ERR] 2026-12-26T05:42:27.1171922Z Image: ubuntu-26.04
+L  592       2026-12-26T05:42:27.1172346Z Version: 20261214.36.1
+L  593 [ERR] 2026-12-26T05:42:27.1173107Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261214.36/images/ubuntu/Ubuntu2604-Readme.md
+L  594 [ERR] 2026-12-26T05:42:27.1174459Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261214.36
+L  595       2026-12-26T05:42:27.1175150Z ##[endgroup]
+L  596       2026-12-26T05:42:27.1176032Z ##[group]GITHUB_TOKEN Permissions
+L  597       2026-12-26T05:42:27.1177953Z Contents: read
+L  598       2026-12-26T05:42:27.1178444Z Metadata: read
+L  599       2026-12-26T05:42:27.1178842Z Packages: read
+L  600       2026-12-26T05:42:27.1179267Z ##[endgroup]
+L  601 [ERR] 2026-12-26T05:42:27.1180909Z Secret source: Actions
+L  602 [ERR] 2026-12-26T05:42:27.1181551Z Cache mode: write
+L  603       2026-12-26T05:42:27.1182071Z Prepare workflow directory
+L  604       2026-12-26T05:42:27.1415040Z Prepare all required actions
+L  605       2026-12-26T05:42:27.1452649Z Getting action download info
+L  606       2026-12-26T05:42:27.5913113Z Download action repository 'actions/checkout@v5' (SHA:fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09)
+L  607       2026-12-26T05:42:28.0958759Z Download action repository 'actions/setup-java@v5' (SHA:b6effb05e454b25005698d916606bdc6ffcbf961)
+L  608       2026-12-26T05:42:28.5864400Z Download action repository 'actions/upload-artifact@v4' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+L  609 [ERR] 2026-12-26T05:42:28.8473725Z Complete job name: Kompilasi APK Android Ringan
+L  610       
+L  611       
+L  612       === Kompilasi APK Android Ringan/2_Ambil Kode Sumber.txt ===
+L  618       2026-12-26T05:42:28.9072000Z   ssh-user: git
+L  619       2026-12-26T05:42:28.9072270Z   persist-credentials: true
+L  620       2026-12-26T05:42:28.9072541Z   clean: true
+L  621 [ERR] 2026-12-26T05:42:28.9072833Z   sparse-checkout-cone-mode: true
+L  622       2026-12-26T05:42:28.9073141Z   fetch-depth: 1
+L  623       2026-12-26T05:42:28.9073395Z   fetch-tags: false
+L  624       2026-12-26T05:42:28.9073665Z   show-progress: true
+L  690       2026-12-26T05:42:29.6573651Z with:
+L  691       2026-12-26T05:42:29.6573912Z   distribution: temurin
+L  692       2026-12-26T05:42:29.6574193Z   java-version: 21
+L  693 [ERR] 2026-12-26T05:42:29.6574591Z   cache: gradle
+L  694 [ERR] 2026-12-26T05:42:29.6574881Z   java-package: jdk
+L  695       2026-12-26T05:42:29.6575147Z   check-latest: false
+L  696       2026-12-26T05:42:29.6575397Z   set-default: true
+L  697 [ERR] 2026-12-26T05:42:29.6575713Z   verify-signature: false
+L  698       2026-12-26T05:42:29.6575987Z   server-id: github
+L  699 [ERR] 2026-12-26T05:42:29.6576298Z   server-username: GITHUB_ACTOR
+L  700       2026-12-26T05:42:29.6576592Z   server-password: GITHUB_TOKEN
+L  701       2026-12-26T05:42:29.6576866Z   overwrite-settings: true
+L  702       2026-12-26T05:42:29.6577162Z   job-status: success
+L  898       2026-12-26T05:45:00.7658925Z > Task :app:lintVitalRelease
+L  899       2026-12-26T05:45:00.8658507Z 
+L  900       2026-12-26T05:45:00.8659151Z > Task :app:packageRelease FAILED
+L  901 [ERR] 2026-12-26T05:45:00.8659902Z FAILURE: Build failed with an exception.
+L  902       2026-12-26T05:45:00.8688408Z 
+L  903 [ERR] 2026-12-26T05:45:00.8718508Z * What went wrong:
+L  904 [ERR] 2026-12-26T05:45:00.8748569Z Execution failed for task ':app:packageRelease'.
+L  905       2026-12-26T05:45:00.8749609Z > A failure occurred while executing com.android.build.gradle.tasks.PackageAndroidArtifact$IncrementalSplitterRunnable
+L  906 [ERR] 2026-12-26T05:45:00.8779242Z    > com.android.ide.common.signing.KeytoolException: Failed to read key upload from store "/home/runner/work/Baterai-ku/Baterai-ku/debug.keystore": No key with alias 'upload' found in keystore /home/runner/work/Baterai-ku/Baterai-ku/debug.keystore
+L  907       2026-12-26T05:45:00.8808290Z 45 actionable tasks: 37 executed, 8 from cache
+L  908       2026-12-26T05:45:00.8828907Z 
+L  909       2026-12-26T05:45:00.8838309Z * Try:
+L  911       2026-12-26T05:45:00.8868507Z > Run with --scan to get full insights from a Build Scan (powered by Develocity).
+L  912       2026-12-26T05:45:00.8898452Z > Get more help at https://help.gradle.org.
+L  913       2026-12-26T05:45:00.8898873Z 
+L  914 [ERR] 2026-12-26T05:45:00.8958514Z * Exception is:
+L  915 [ERR] 2026-12-26T05:45:00.8959290Z org.gradle.api.tasks.TaskExecutionException: Execution failed for task ':app:packageRelease'.
+L  916       2026-12-26T05:45:00.8960418Z 	at org.gradle.api.internal.tasks.execution.ExecuteActionsTaskExecuter.lambda$executeIfValid$1(ExecuteActionsTaskExecuter.java:135)
+L  917       2026-12-26T05:45:00.8961342Z 	at org.gradle.internal.Try$Failure.ifSuccessfulOrElse(Try.java:288)
+L  918       2026-12-26T05:45:00.8962269Z 	at org.gradle.api.internal.tasks.execution.ExecuteActionsTaskExecuter.executeIfValid(ExecuteActionsTaskExecuter.java:133)
+L  922       2026-12-26T05:45:00.8989059Z 	at org.gradle.api.internal.tasks.execution.ResolveTaskExecutionModeExecuter.execute(ResolveTaskExecutionModeExecuter.java:51)
+L  923       2026-12-26T05:45:00.9023405Z 	at org.gradle.api.internal.tasks.execution.SkipTaskWithNoActionsExecuter.execute(SkipTaskWithNoActionsExecuter.java:57)
+L  924       2026-12-26T05:45:00.9024629Z 	at org.gradle.api.internal.tasks.execution.SkipOnlyIfTaskExecuter.execute(SkipOnlyIfTaskExecuter.java:74)
+L  925 [ERR] 2026-12-26T05:45:00.9068668Z 	at org.gradle.api.internal.tasks.execution.CatchExceptionTaskExecuter.execute(CatchExceptionTaskExecuter.java:36)
+L  926       2026-12-26T05:45:00.9073554Z 	at org.gradle.api.internal.tasks.execution.EventFiringTaskExecuter$1.executeTask(EventFiringTaskExecuter.java:77)
+L  927       2026-12-26T05:45:00.9075206Z 	at org.gradle.api.internal.tasks.execution.EventFiringTaskExecuter$1.call(EventFiringTaskExecuter.java:55)
+L  928       2026-12-26T05:45:00.9076257Z 	at org.gradle.api.internal.tasks.execution.EventFiringTaskExecuter$1.call(EventFiringTaskExecuter.java:52)
+L  977       2026-12-26T05:45:00.9144026Z 	at org.gradle.composite.internal.DefaultBuildController$BuildOpRunnable.run(DefaultBuildController.java:198)
+L  978       2026-12-26T05:45:00.9145038Z 	at org.gradle.internal.concurrent.ExecutorPolicy$CatchAndRecordFailures.onExecute(ExecutorPolicy.java:64)
+L  979       2026-12-26T05:45:00.9146017Z 	at org.gradle.internal.concurrent.AbstractManagedExecutor$1.run(AbstractManagedExecutor.java:47)
+L  980 [ERR] 2026-12-26T05:45:00.9147335Z Caused by: org.gradle.workers.internal.DefaultWorkerExecutor$WorkExecutionException: A failure occurred while executing com.android.build.gradle.tasks.PackageAndroidArtifact$IncrementalSplitterRunnable
+L  981       2026-12-26T05:45:00.9149046Z 	at org.gradle.workers.internal.DefaultWorkerExecutor$WorkItemExecution.waitForCompletion(DefaultWorkerExecutor.java:289)
+L  982       2026-12-26T05:45:00.9152656Z 	at org.gradle.internal.work.DefaultAsyncWorkTracker.lambda$waitForItemsAndGatherFailures$2(DefaultAsyncWorkTracker.java:130)
+L  983       2026-12-26T05:45:00.9153465Z 	at org.gradle.internal.Factories$1.create(Factories.java:30)
+L 1085       2026-12-26T05:45:00.9268502Z 	at org.gradle.internal.execution.impl.DefaultExecutionEngine$1.execute(DefaultExecutionEngine.java:68)
+L 1086       2026-12-26T05:45:00.9269589Z 	at org.gradle.api.internal.tasks.execution.ExecuteActionsTaskExecuter.executeIfValid(ExecuteActionsTaskExecuter.java:132)
+L 1087       2026-12-26T05:45:00.9270368Z 	... 61 more
+L 1088 [ERR] 2026-12-26T05:45:00.9271619Z Caused by: java.lang.RuntimeException: com.android.ide.common.signing.KeytoolException: Failed to read key upload from store "/home/runner/work/Baterai-ku/Baterai-ku/debug.keystore": No key with alias 'upload' found in keystore /home/runner/work/Baterai-ku/Baterai-ku/debug.keystore
+L 1089       2026-12-26T05:45:00.9273411Z 	at com.android.build.gradle.internal.packaging.IncrementalPackagerBuilder.withSigning(IncrementalPackagerBuilder.java:232)
+L 1090       2026-12-26T05:45:00.9274530Z 	at com.android.build.gradle.tasks.PackageAndroidArtifact$Companion.doTask(PackageAndroidArtifact.kt:935)
+L 1091       2026-12-26T05:45:00.9275508Z 	at com.android.build.gradle.tasks.PackageAndroidArtifact$Companion.access$doTask(PackageAndroidArtifact.kt:765)
+L 1122       2026-12-26T05:45:00.9308557Z 	at org.gradle.internal.work.DefaultConditionalExecutionQueue$ExecutionRunner.runBatch(DefaultConditionalExecutionQueue.java:164)
+L 1123       2026-12-26T05:45:00.9309757Z 	at org.gradle.internal.work.DefaultConditionalExecutionQueue$ExecutionRunner.run(DefaultConditionalExecutionQueue.java:133)
+L 1124       2026-12-26T05:45:00.9310516Z 	... 2 more
+L 1125 [ERR] 2026-12-26T05:45:00.9311612Z Caused by: com.android.ide.common.signing.KeytoolException: Failed to read key upload from store "/home/runner/work/Baterai-ku/Baterai-ku/debug.keystore": No key with alias 'upload' found in keystore /home/runner/work/Baterai-ku/Baterai-ku/debug.keystore
+L 1126       2026-12-26T05:45:00.9312949Z 	at com.android.ide.common.signing.KeystoreHelper.getCertificateInfo(KeystoreHelper.java:254)
+L 1127       2026-12-26T05:45:00.9313965Z 	at com.android.build.gradle.internal.packaging.IncrementalPackagerBuilder.withSigning(IncrementalPackagerBuilder.java:172)
+L 1128       2026-12-26T05:45:00.9314744Z 	... 36 more
+L 1129 [ERR] 2026-12-26T05:45:00.9315509Z Caused by: com.android.ide.common.signing.KeytoolException: No key with alias 'upload' found in keystore /home/runner/work/Baterai-ku/Baterai-ku/debug.keystore
+L 1130       2026-12-26T05:45:00.9316583Z 	at com.android.ide.common.signing.KeystoreHelper.getCertificateInfo(KeystoreHelper.java:241)
+L 1131       2026-12-26T05:45:00.9317224Z 	... 37 more
+L 1132       2026-12-26T05:45:00.9317440Z 
+L 1133       2026-12-26T05:45:00.9317524Z 
+L 1134 [ERR] 2026-12-26T05:45:00.9317874Z BUILD FAILED in 56s
+L 1135       2026-12-26T05:45:00.9671176Z Configuration cache entry stored.
+L 1136 [ERR] 2026-12-26T05:45:01.1527516Z ##[error]Process completed with exit code 1.
+L 1137       
+L 1138       
+L 1139       === Kompilasi APK Android Ringan/19_Post Siapkan JDK 21 (Node 24 Ready).txt ===

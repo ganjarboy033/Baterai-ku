@@ -40,12 +40,26 @@ jobs:
               -dname "CN=Android Debug,O=Android,C=US"
           fi
 
+      - name: Buat Keystore Release Sementara CI (Alias upload)
+        run: |
+          if [ ! -f "ci-release.jks" ]; then
+            keytool -genkeypair -v \
+              -keystore ci-release.jks \
+              -storepass android \
+              -alias upload \
+              -keypass android \
+              -keyalg RSA \
+              -keysize 2048 \
+              -validity 10000 \
+              -dname "CN=Alarm Baterai,O=Android,C=ID"
+          fi
+
       - name: Build APK Debug
         run: ./gradlew :app:assembleDebug --no-daemon --stacktrace
 
       - name: Build APK Release (R8 & Shrink Resources)
         env:
-          KEYSTORE_PATH: ${{ github.workspace }}/debug.keystore
+          KEYSTORE_PATH: ${{ github.workspace }}/ci-release.jks
           STORE_PASSWORD: android
           KEY_PASSWORD: android
         run: ./gradlew :app:assembleRelease --no-daemon --stacktrace
