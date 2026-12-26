@@ -15,12 +15,21 @@
     <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS" />
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
 
-    <!-- Deklarasi opsional fitur kamera/flash agar tidak membatasi perangkat tanpa senter -->
+    <!-- Izin opsional mikrofon (diminta saat pengguna menekan Rekam Suara) -->
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+
+    <!-- Izin opsional overlay indikator melayang ala Dynamic Island -->
+    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
+
+    <!-- Deklarasi opsional fitur kamera/flash & mikrofon agar tidak membatasi perangkat -->
     <uses-feature
         android:name="android.hardware.camera"
         android:required="false" />
     <uses-feature
         android:name="android.hardware.camera.flash"
+        android:required="false" />
+    <uses-feature
+        android:name="android.hardware.microphone"
         android:required="false" />
 
     <application
@@ -37,14 +46,15 @@
             android:name=".MainActivity"
             android:exported="true"
             android:launchMode="singleTop"
-            android:theme="@style/Theme.AlarmBaterai">
+            android:theme="@style/Theme.AlarmBaterai"
+            android:windowSoftInputMode="adjustResize">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
 
-        <!-- Layanan latar depan ringan pemantau baterai -->
+        <!-- Layanan latar depan event-driven pemantau baterai -->
         <service
             android:name=".layanan.BatteryService"
             android:enabled="true"
@@ -52,8 +62,35 @@
             android:foregroundServiceType="specialUse|mediaPlayback">
             <property
                 android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
-                android:value="Pemantauan persentase dan suhu baterai secara real-time untuk alarm pengisian daya penuh" />
+                android:value="Pemantauan persentase, arus, dan suhu baterai secara real-time untuk alarm pengisian daya" />
         </service>
+
+        <!-- Quick Settings Tile di panel notifikasi Android (API 24+) -->
+        <service
+            android:name=".layanan.BatteryTileService"
+            android:enabled="true"
+            android:exported="true"
+            android:icon="@drawable/ic_baterai_notif"
+            android:label="@string/app_name"
+            android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
+            <intent-filter>
+                <action android:name="android.service.quicksettings.action.QS_TILE" />
+            </intent-filter>
+        </service>
+
+        <!-- Widget beranda 2x1 transparan -->
+        <receiver
+            android:name=".widget.BatteryWidgetProvider"
+            android:enabled="true"
+            android:exported="false"
+            android:label="@string/app_name">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/info_widget_baterai" />
+        </receiver>
 
         <!-- Penerima otomatis setelah perangkat dimulai ulang -->
         <receiver

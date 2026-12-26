@@ -1,37 +1,46 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- Palet Material 3 Light (Energy Emerald) -->
-    <color name="md_theme_primary">#006B58</color>
-    <color name="md_theme_onPrimary">#FFFFFF</color>
-    <color name="md_theme_primaryContainer">#7AF8D8</color>
-    <color name="md_theme_onPrimaryContainer">#002019</color>
+    <!-- Default Dark Glass UI Material 3 (Mint Green Accent) -->
+    <color name="md_theme_primary">#57DDBF</color>
+    <color name="md_theme_onPrimary">#00332A</color>
+    <color name="md_theme_primaryContainer">#0F4036</color>
+    <color name="md_theme_onPrimaryContainer">#8BF7DC</color>
 
-    <color name="md_theme_secondary">#4A635C</color>
-    <color name="md_theme_onSecondary">#FFFFFF</color>
-    <color name="md_theme_secondaryContainer">#CDE8DF</color>
-    <color name="md_theme_onSecondaryContainer">#06201A</color>
+    <color name="md_theme_secondary">#9FB8B0</color>
+    <color name="md_theme_onSecondary">#102620</color>
+    <color name="md_theme_secondaryContainer">#1F342E</color>
+    <color name="md_theme_onSecondaryContainer">#CDE8DF</color>
 
-    <color name="md_theme_background">#F4FBF8</color>
-    <color name="md_theme_onBackground">#161D1B</color>
-    <color name="md_theme_surface">#F4FBF8</color>
-    <color name="md_theme_surfaceCard">#FFFFFF</color>
-    <color name="md_theme_surfaceSubtle">#EBF3EF</color>
-    <color name="md_theme_onSurface">#161D1B</color>
-    <color name="md_theme_onSurfaceVariant">#3F4945</color>
-    <color name="md_theme_outline">#D0DBD6</color>
-    <color name="md_theme_divider">#E2ECE7</color>
+    <color name="md_theme_background">#0A0F0E</color>
+    <color name="md_theme_onBackground">#E6ECE9</color>
+    <color name="md_theme_surface">#0A0F0E</color>
+    <color name="md_theme_surfaceCard">#141D1B</color>
+    <color name="md_theme_surfaceSubtle">#1A2623</color>
+    <color name="md_theme_onSurface">#E6ECE9</color>
+    <color name="md_theme_onSurfaceVariant">#A7B5B0</color>
+    <color name="md_theme_outline">#293934</color>
+    <color name="md_theme_divider">#1F2C28</color>
 
-    <color name="md_theme_error">#BA1A1A</color>
-    <color name="md_theme_onError">#FFFFFF</color>
-    <color name="md_theme_errorContainer">#FFDAD6</color>
-    <color name="md_theme_onErrorContainer">#410002</color>
+    <color name="md_theme_error">#FF8A80</color>
+    <color name="md_theme_onError">#4A0005</color>
+    <color name="md_theme_errorContainer">#4D161A</color>
+    <color name="md_theme_onErrorContainer">#FFDAD6</color>
 
-    <color name="warna_peringatan">#B25E00</color>
-    <color name="warna_peringatan_bg">#FFF0DF</color>
-    <color name="warna_peringatan_teks">#4D2600</color>
+    <color name="warna_peringatan">#FFB86B</color>
+    <color name="warna_peringatan_bg">#3D260A</color>
+    <color name="warna_peringatan_teks">#FFE2C2</color>
 
-    <color name="warna_cincin_track">#DCEAE4</color>
-    <color name="warna_status_bar">#F4FBF8</color>
-    <color name="warna_hero_start">#E6F7F2</color>
-    <color name="warna_hero_end">#FFFFFF</color>
+    <color name="warna_cincin_track">#1F2D29</color>
+    <color name="warna_status_bar">#0A0F0E</color>
+    <color name="warna_hero_start">#10231E</color>
+    <color name="warna_hero_end">#131C1A</color>
+    <color name="warna_nav_bg">#111917</color>
+    <color name="warna_kapsul_bg">#DD0E1513</color>
+    <color name="warna_widget_bg">#B3101816</color>
+
+    <!-- Palet pilihan warna aksen -->
+    <color name="aksen_mint">#57DDBF</color>
+    <color name="aksen_biru">#67D3FF</color>
+    <color name="aksen_ungu">#B9A2FF</color>
+    <color name="aksen_oranye">#FFB169</color>
 </resources>

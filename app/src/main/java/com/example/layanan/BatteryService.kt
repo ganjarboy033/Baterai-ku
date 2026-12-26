@@ -18,22 +18,29 @@ import androidx.core.app.NotificationCompat
 import androidx.core.app.ServiceCompat
 import com.example.MainActivity
 import com.example.R
+import com.example.data.DatabaseRiwayat
 import com.example.data.PengelolaPreferensi
+import com.example.model.EntriRiwayat
 import com.example.model.InfoBaterai
 import com.example.model.JenisStatusPengisian
+import com.example.model.KondisiSuara
 import com.example.model.PengaturanAlarm
+import com.example.model.SesiPengisian
 import com.example.model.StatusAlarm
 import com.example.model.StatusLayananUI
+import com.example.widget.BatteryWidgetProvider
+import java.util.Locale
 
 /**
- * Foreground Service super ringan untuk memantau perubahan baterai secara real-time
- * menggunakan BroadcastReceiver ACTION_BATTERY_CHANGED dan membunyikan alarm saat
- * persentase target atau ambang suhu aman tercapai.
+ * Foreground Service event-driven ultra ringan berbasis BroadcastReceiver ACTION_BATTERY_CHANGED.
+ * Tanpa polling timer dan tanpa wake lock terus-menerus.
  */
 class BatteryService : Service() {
 
     private lateinit var preferensi: PengelolaPreferensi
+    private lateinit var database: DatabaseRiwayat
     private lateinit var pengendaliAlarm: PengendaliAlarm
+    private lateinit var overlayManager: OverlayIndikatorManager
     private lateinit var notifManager: NotificationManager
 
     private val handler = Handler(Looper.getMainLooper())
@@ -42,8 +49,13 @@ class BatteryService : Service() {
     private var pengaturan = PengaturanAlarm()
     private var statusAlarm = StatusAlarm.SIAGA
 
-    // Flag pencegah alarm berdering berulang pada siklus pengisian yang sama
+    private var jumlahEventMasuk = 0
+    private var persenTerakhirLog = -1
+    private var suhuTerakhirLog = -1f
+    private var mengisiTerakhirLog = false
+
     private var sudahBerbunyiPenuh = false
+    private var sudahBerbunyiLemah = false
     private var sudahBerbunyiPanas = false
     private var alasanSebelumSnooze: StatusAlarm = StatusAlarm.BERDERING_PENUH
     private var menitSnoozeTersisa = 0
@@ -51,7 +63,6 @@ class BatteryService : Service() {
     private val runnableSnooze = Runnable {
         if (statusAlarm == StatusAlarm.DITUNDA) {
             menitSnoozeTersisa = 0
-            // Untuk alarm penuh, hanya bunyikan ulang jika charger masih terhubung
             if (alasanSebelumSnooze == StatusAlarm.BERDERING_PENUH && !infoTerakhir.sedangMengisi) {
                 statusAlarm = StatusAlarm.SIAGA
                 perbaruiStatusUI()
@@ -66,15 +77,20 @@ class BatteryService : Service() {
         override fun onReceive(context: Context?, intent: Intent?) {
             when (intent?.action) {
                 Intent.ACTION_BATTERY_CHANGED -> {
-                    val infoBaru = InfoBaterai.dariIntent(intent)
+                    jumlahEventMasuk++
+                    val infoBaru = InfoBaterai.dariIntent(this@BatteryService, intent, jumlahEventMasuk)
                     evaluasiKondisiBaterai(infoBaru)
                 }
                 Intent.ACTION_POWER_CONNECTED -> {
+                    pengendaliAlarm.putarNotifSingkat(pengaturan, KondisiSuara.DICOLOK)
+                    mulaiSesiBilaBelum(infoTerakhir)
                     if (pengaturan.autoAktifSaatDicas && pengaturan.layananAktif) {
                         mulaiForegroundAman(sedangBunyi = pengendaliAlarm.sedangBerbunyi())
                     }
                 }
                 Intent.ACTION_POWER_DISCONNECTED -> {
+                    selesaikanSesiJikaAda(infoTerakhir)
+                    pengendaliAlarm.putarNotifSingkat(pengaturan, KondisiSuara.DICABUT)
                     tanganiChargerDicabut()
                 }
             }
@@ -84,7 +100,9 @@ class BatteryService : Service() {
     override fun onCreate() {
         super.onCreate()
         preferensi = PengelolaPreferensi(this)
+        database = DatabaseRiwayat(this)
         pengendaliAlarm = PengendaliAlarm(this)
+        overlayManager = OverlayIndikatorManager(this)
         notifManager = getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
         pengaturan = preferensi.bacaPengaturan()
 
@@ -99,6 +117,7 @@ class BatteryService : Service() {
         when (intent?.action) {
             AKSI_HENTIKAN_LAYANAN -> {
                 hentikanAlarmDanSnooze()
+                overlayManager.sembunyikan()
                 lepasReceiverBaterai()
                 statusAlarm = StatusAlarm.SIAGA
                 perbaruiStatusUI(berjalan = false)
@@ -107,8 +126,10 @@ class BatteryService : Service() {
                 return START_NOT_STICKY
             }
             AKSI_CAS_DICABUT -> {
+                selesaikanSesiJikaAda(infoTerakhir)
                 if (pengaturan.autoHentiSaatDicabut) {
                     hentikanAlarmDanSnooze()
+                    overlayManager.sembunyikan()
                     notifManager.cancel(ID_NOTIF_ALARM)
                     sudahBerbunyiPenuh = false
                     lepasReceiverBaterai()
@@ -123,6 +144,7 @@ class BatteryService : Service() {
                 notifManager.cancel(ID_NOTIF_ALARM)
                 perbaruiNotifikasiMonitor()
                 if (!pengaturan.layananAktif) {
+                    overlayManager.sembunyikan()
                     perbaruiStatusUI(berjalan = false)
                     ServiceCompat.stopForeground(this, ServiceCompat.STOP_FOREGROUND_REMOVE)
                     stopSelf()
@@ -138,13 +160,11 @@ class BatteryService : Service() {
                 return START_STICKY
             }
             AKSI_PERBARUI_PENGATURAN -> {
-                // Reset flag jika pengguna menaikkan target di atas persentase saat ini
-                if (infoTerakhir.persentase < pengaturan.targetPersen) {
-                    sudahBerbunyiPenuh = false
-                }
-                if (infoTerakhir.suhuCelsius < pengaturan.batasSuhu) {
-                    sudahBerbunyiPanas = false
-                }
+                if (infoTerakhir.persentase < pengaturan.targetPersen) sudahBerbunyiPenuh = false
+                if (infoTerakhir.persentase > pengaturan.batasLemahPersen) sudahBerbunyiLemah = false
+                if (infoTerakhir.suhuCelsius < pengaturan.batasSuhu) sudahBerbunyiPanas = false
+                overlayManager.perbarui(infoTerakhir, pengaturan)
+                BatteryWidgetProvider.perbaruiSemua(this, infoTerakhir)
                 perbaruiNotifikasiMonitor()
             }
         }
@@ -157,7 +177,9 @@ class BatteryService : Service() {
     override fun onBind(intent: Intent?): IBinder? = null
 
     override fun onDestroy() {
+        overlayManager.sembunyikan()
         hentikanAlarmDanSnooze()
+        pengendaliAlarm.lepasSemua()
         lepasReceiverBaterai()
         perbaruiStatusUI(berjalan = false)
         super.onDestroy()
@@ -166,7 +188,8 @@ class BatteryService : Service() {
     private fun bacaStatusBateraiAwal() {
         val sticky = registerReceiver(null, IntentFilter(Intent.ACTION_BATTERY_CHANGED))
         if (sticky != null) {
-            infoTerakhir = InfoBaterai.dariIntent(sticky)
+            jumlahEventMasuk++
+            infoTerakhir = InfoBaterai.dariIntent(this, sticky, jumlahEventMasuk)
         }
     }
 
@@ -195,23 +218,45 @@ class BatteryService : Service() {
         val sebelumnyaMengisi = infoTerakhir.sedangMengisi
         infoTerakhir = infoBaru
 
-        // Jika kabel charger baru saja dicabut, hentikan alarm baterai penuh otomatis
-        if (sebelumnyaMengisi && !infoBaru.sedangMengisi) {
+        // Pelacakan sesi pengisian
+        if (!sebelumnyaMengisi && infoBaru.sedangMengisi) {
+            mulaiSesiBilaBelum(infoBaru)
+        } else if (infoBaru.sedangMengisi) {
+            val sesi = preferensi.bacaSesiBerjalan()
+            if (sesi != null && infoBaru.suhuCelsius > sesi.third) {
+                preferensi.simpanSesiBerjalan(sesi.first, sesi.second, infoBaru.suhuCelsius)
+            } else if (sesi == null) {
+                mulaiSesiBilaBelum(infoBaru)
+            }
+        } else if (sebelumnyaMengisi && !infoBaru.sedangMengisi) {
+            selesaikanSesiJikaAda(infoBaru)
             tanganiChargerDicabut()
         }
 
+        // Catat log ringan ke SQLite hanya ketika ada perubahan bermakna
+        catatLogJikaBerubah(infoBaru)
+
+        // Reset flag histeresis agar alarm tidak berdering berulang tanpa alasan
         if (!infoBaru.sedangMengisi) {
             sudahBerbunyiPenuh = false
         } else if (infoBaru.persentase < (pengaturan.targetPersen - 2)) {
             sudahBerbunyiPenuh = false
         }
 
+        if (infoBaru.sedangMengisi || infoBaru.persentase > (pengaturan.batasLemahPersen + 2)) {
+            sudahBerbunyiLemah = false
+        }
+
         if (infoBaru.suhuCelsius <= (pengaturan.batasSuhu - 2f)) {
             sudahBerbunyiPanas = false
         }
 
+        // Evaluasi kondisi pemicu alarm
         if (pengaturan.layananAktif && statusAlarm == StatusAlarm.SIAGA) {
             val penuhTercapai = infoBaru.sedangMengisi && infoBaru.persentase >= pengaturan.targetPersen
+            val lemahTercapai = pengaturan.batasLemahAktif &&
+                !infoBaru.sedangMengisi &&
+                infoBaru.persentase in 1..pengaturan.batasLemahPersen
             val suhuTinggi = pengaturan.peringatanSuhuAktif &&
                 infoBaru.suhuCelsius > 0f &&
                 infoBaru.suhuCelsius >= pengaturan.batasSuhu
@@ -225,24 +270,82 @@ class BatteryService : Service() {
                     sudahBerbunyiPanas = true
                     picuAlarm(StatusAlarm.BERDERING_PANAS)
                 }
+                lemahTercapai && !sudahBerbunyiLemah -> {
+                    sudahBerbunyiLemah = true
+                    picuAlarm(StatusAlarm.BERDERING_LEMAH)
+                }
             }
         }
 
+        overlayManager.perbarui(infoBaru, pengaturan)
+        BatteryWidgetProvider.perbaruiSemua(this, infoBaru)
         perbaruiNotifikasiMonitor()
         perbaruiStatusUI()
     }
 
+    private fun catatLogJikaBerubah(info: InfoBaterai) {
+        val perubahanPersen = info.persentase != persenTerakhirLog
+        val perubahanStatus = info.sedangMengisi != mengisiTerakhirLog
+        val perubahanSuhu = kotlin.math.abs(info.suhuCelsius - suhuTerakhirLog) >= 0.5f
+
+        if (perubahanPersen || perubahanStatus || perubahanSuhu) {
+            persenTerakhirLog = info.persentase
+            mengisiTerakhirLog = info.sedangMengisi
+            suhuTerakhirLog = info.suhuCelsius
+            runCatching {
+                database.tambahLog(
+                    EntriRiwayat(
+                        waktuMs = System.currentTimeMillis(),
+                        persen = info.persentase,
+                        suhuCelsius = info.suhuCelsius,
+                        voltaseMv = info.voltaseMv,
+                        arusMa = info.arusMa,
+                        sedangMengisi = info.sedangMengisi
+                    )
+                )
+            }
+        }
+    }
+
+    private fun mulaiSesiBilaBelum(info: InfoBaterai) {
+        if (preferensi.bacaSesiBerjalan() == null) {
+            preferensi.simpanSesiBerjalan(System.currentTimeMillis(), info.persentase, info.suhuCelsius)
+        }
+    }
+
+    private fun selesaikanSesiJikaAda(info: InfoBaterai) {
+        val sesi = preferensi.bacaSesiBerjalan() ?: return
+        preferensi.hapusSesiBerjalan()
+        val sekarang = System.currentTimeMillis()
+        val durasiDetik = (sekarang - sesi.first) / 1000L
+        // Simpan sesi apabila durasi >= 30 detik atau persentase berubah
+        if (durasiDetik >= 30L || info.persentase != sesi.second) {
+            runCatching {
+                database.tambahSesi(
+                    SesiPengisian(
+                        mulaiMs = sesi.first,
+                        selesaiMs = sekarang,
+                        persenAwal = sesi.second,
+                        persenAkhir = info.persentase,
+                        suhuPuncak = maxOf(sesi.third, info.suhuCelsius)
+                    )
+                )
+            }
+        }
+    }
+
     private fun tanganiChargerDicabut() {
         sudahBerbunyiPenuh = false
-        val sedangPenuhAtauTundaPenuh = statusAlarm == StatusAlarm.BERDERING_PENUH ||
+        val sedangPenuhAtauTunda = statusAlarm == StatusAlarm.BERDERING_PENUH ||
             (statusAlarm == StatusAlarm.DITUNDA && alasanSebelumSnooze == StatusAlarm.BERDERING_PENUH)
 
+        overlayManager.sembunyikan()
+
         if (pengaturan.autoHentiSaatDicabut) {
-            if (sedangPenuhAtauTundaPenuh) {
+            if (sedangPenuhAtauTunda) {
                 hentikanAlarmDanSnooze()
                 notifManager.cancel(ID_NOTIF_ALARM)
             }
-            // Jika tidak sedang menguji alarm, hentikan layanan otomatis agar hemat RAM & baterai
             if (statusAlarm == StatusAlarm.SIAGA) {
                 lepasReceiverBaterai()
                 perbaruiStatusUI(berjalan = false)
@@ -261,7 +364,13 @@ class BatteryService : Service() {
         statusAlarm = jenis
         alasanSebelumSnooze = jenis
 
-        pengendaliAlarm.mulai(pengaturan)
+        val kondisi = when (jenis) {
+            StatusAlarm.BERDERING_LEMAH -> KondisiSuara.LEMAH
+            StatusAlarm.BERDERING_PANAS -> KondisiSuara.OVERHEAT
+            else -> KondisiSuara.PENUH
+        }
+
+        pengendaliAlarm.mulai(pengaturan, kondisi, infoTerakhir)
         mulaiForegroundAman(sedangBunyi = true)
         notifManager.notify(ID_NOTIF_ALARM, buatNotifikasiAlarm(jenis))
         perbaruiStatusUI()
@@ -316,22 +425,16 @@ class BatteryService : Service() {
         } else {
             0
         }
-
-        runCatching {
-            ServiceCompat.startForeground(this, ID_NOTIF_MONITOR, notifikasi, tipeFgs)
-        }
+        runCatching { ServiceCompat.startForeground(this, ID_NOTIF_MONITOR, notifikasi, tipeFgs) }
     }
 
     private fun perbaruiNotifikasiMonitor() {
         if (!pengaturan.layananAktif && !pengendaliAlarm.sedangBerbunyi()) return
-        runCatching {
-            notifManager.notify(ID_NOTIF_MONITOR, buatNotifikasiMonitor())
-        }
+        runCatching { notifManager.notify(ID_NOTIF_MONITOR, buatNotifikasiMonitor()) }
     }
 
     private fun buatChannelNotifikasi() {
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) return
-
         val channelMonitor = NotificationChannel(
             CHANNEL_MONITOR,
             getString(R.string.notif_channel_monitor),
@@ -340,17 +443,15 @@ class BatteryService : Service() {
             setShowBadge(false)
             enableVibration(false)
         }
-
         val channelAlarm = NotificationChannel(
             CHANNEL_ALARM,
             getString(R.string.notif_channel_alarm),
             NotificationManager.IMPORTANCE_HIGH
         ).apply {
-            setSound(null, null) // Suara ditangani langsung oleh PengendaliAlarm
+            setSound(null, null)
             enableVibration(false)
             lockscreenVisibility = Notification.VISIBILITY_PUBLIC
         }
-
         notifManager.createNotificationChannel(channelMonitor)
         notifManager.createNotificationChannel(channelAlarm)
     }
@@ -384,27 +485,15 @@ class BatteryService : Service() {
             JenisStatusPengisian.TIDAK_MENGISI -> getString(R.string.status_tidak_mengisi)
             JenisStatusPengisian.TIDAK_DIKETAHUI -> getString(R.string.status_tidak_diketahui)
         }
-
-        val labelStatusAlarm = when (statusAlarm) {
-            StatusAlarm.BERDERING_PENUH,
-            StatusAlarm.BERDERING_PANAS,
-            StatusAlarm.BERDERING_TES -> getString(R.string.tombol_stop)
-            StatusAlarm.DITUNDA -> getString(R.string.judul_alarm_tunda)
-            StatusAlarm.SIAGA -> getString(R.string.badge_layanan_aktif)
-        }
-
-        val judul = getString(R.string.notif_judul_monitor, infoTerakhir.persentase, teksStatus)
-        val isi = getString(
-            R.string.notif_isi_monitor,
-            pengaturan.targetPersen,
-            infoTerakhir.suhuCelsius,
-            labelStatusAlarm
-        )
+        val arusInfo = if (infoTerakhir.arusMa > 0) " • ${infoTerakhir.arusMa}mA" else ""
+        val judul = "${infoTerakhir.persentase}% • $teksStatus"
+        val isi = "${String.format(Locale.US, "%.1f", infoTerakhir.suhuCelsius)}°C • ${String.format(Locale.US, "%.2f", infoTerakhir.voltaseVolt)}V$arusInfo • Target ${pengaturan.targetPersen}%"
 
         return NotificationCompat.Builder(this, CHANNEL_MONITOR)
             .setSmallIcon(R.drawable.ic_baterai_notif)
             .setContentTitle(judul)
             .setContentText(isi)
+            .setColor(pengaturan.warnaAksen.hexUtama)
             .setOngoing(true)
             .setOnlyAlertOnce(true)
             .setContentIntent(buatIntentBukaApp())
@@ -415,6 +504,8 @@ class BatteryService : Service() {
         val (judul, isi) = when (jenis) {
             StatusAlarm.BERDERING_PANAS ->
                 getString(R.string.judul_alarm_panas) to getString(R.string.pesan_alarm_panas, pengaturan.batasSuhu)
+            StatusAlarm.BERDERING_LEMAH ->
+                getString(R.string.judul_alarm_lemah) to getString(R.string.pesan_alarm_lemah, pengaturan.batasLemahPersen)
             StatusAlarm.BERDERING_TES ->
                 getString(R.string.judul_alarm_tes) to getString(R.string.pesan_alarm_tes)
             else ->
@@ -428,6 +519,7 @@ class BatteryService : Service() {
             .setSmallIcon(R.drawable.ic_baterai_notif)
             .setContentTitle(judul)
             .setContentText(isi)
+            .setColor(pengaturan.warnaAksen.hexUtama)
             .setPriority(NotificationCompat.PRIORITY_MAX)
             .setCategory(NotificationCompat.CATEGORY_ALARM)
             .setOngoing(true)
@@ -441,7 +533,6 @@ class BatteryService : Service() {
 
     private fun buatNotifikasiSnooze(jedaMenit: Int): Notification {
         val pendingStop = buatIntentAksi(AKSI_STOP_ALARM, REQ_STOP)
-
         return NotificationCompat.Builder(this, CHANNEL_ALARM)
             .setSmallIcon(R.drawable.ic_baterai_notif)
             .setContentTitle(getString(R.string.judul_alarm_tunda))
@@ -472,9 +563,6 @@ class BatteryService : Service() {
         private const val REQ_STOP = 11
         private const val REQ_SNOOZE = 12
 
-        /**
-         * Helper aman untuk mengirim perintah ke BatteryService pada semua versi Android.
-         */
         fun kirimPerintah(context: Context, aksi: String) {
             val intent = Intent(context, BatteryService::class.java).apply { action = aksi }
             val aksiHenti = aksi == AKSI_STOP_ALARM ||

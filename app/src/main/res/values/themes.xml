@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <style name="Theme.AlarmBaterai" parent="Theme.Material3.DayNight.NoActionBar">
+    <style name="Theme.AlarmBaterai" parent="Theme.Material3.Dark.NoActionBar">
         <item name="colorPrimary">@color/md_theme_primary</item>
         <item name="colorOnPrimary">@color/md_theme_onPrimary</item>
         <item name="colorPrimaryContainer">@color/md_theme_primaryContainer</item>
@@ -24,14 +24,13 @@
 
         <item name="android:statusBarColor">@android:color/transparent</item>
         <item name="android:navigationBarColor">@android:color/transparent</item>
-        <item name="android:windowLightStatusBar">true</item>
-        <item name="android:windowLightNavigationBar">true</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightNavigationBar">false</item>
     </style>
 
-    <!-- Kompatibilitas referensi tema di manifest -->
     <style name="Theme.MyApplication" parent="Theme.AlarmBaterai" />
 
-    <!-- Gaya kartu Material 3 bersih -->
+    <!-- Gaya kartu Glass UI ringan tanpa blur real-time (hemat RAM Android Go) -->
     <style name="GayaKartuM3" parent="Widget.Material3.CardView.Elevated">
         <item name="cardBackgroundColor">@color/md_theme_surfaceCard</item>
         <item name="cardCornerRadius">20dp</item>
