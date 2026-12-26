@@ -12,7 +12,8 @@ pluginManagement {
   }
 }
 
-plugins { id("org.gradle.toolchains.foojay-resolver-convention") version "1.0.0" }
+// Plugin foojay-resolver-convention dihapus agar kompatibel langsung di GitHub Actions CI
+// tanpa memerlukan toolchain auto-provisioning (JDK sudah disiapkan oleh actions/setup-java).
 
 dependencyResolutionManagement {
   repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
